@@ -41,12 +41,13 @@ export const PROFILE = {
   },
   coreStack: [
     "C++",
+    "Go",
     "Python",
     "TypeScript",
     "PyTorch",
     "FastAPI",
-    "LangChain / RAG",
-    "Qdrant",
+    "gRPC",
+    "Kafka",
     "Docker",
     "Distributed Systems",
   ],
@@ -89,6 +90,176 @@ export const KPI_METRICS: KpiMetric[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: "evalforge",
+    title: "EvalForge",
+    subtitle: "AI Coding Benchmark & 4-Axis Rubric Grading Harness",
+    category: "AI / ML",
+    flagship: true,
+    metricHighlight: "<150ms sandbox dispatch • 4-axis rubric + unbiased pass@k",
+    summary:
+      "Tamper-proof LLM code evaluation harness with static AST anti-cheat inspection, a pre-warmed Docker sandbox pool, and weighted 4-axis rubric grading across 30 Python & C++20 tasks.",
+    techStack: [
+      "Python",
+      "FastAPI",
+      "Docker",
+      "AST Analysis",
+      "SQLite",
+      "Pydantic",
+      "Typer",
+    ],
+    githubUrl: "https://github.com/iSHAANphaye/EvalForge",
+    image: "/projects/options/evalforge-pipeline.jpg",
+    highlights: [
+      "Pre-warmed ephemeral Docker sandbox pool slashes container cold-start overhead from ~2s to sub-150ms on isolated tmpfs with network_mode='none', read-only rootfs, and cap_drop=['ALL'].",
+      "Static Python AST anti-cheat gatekeeper detects lookup-table reward hacking, sys.exit(0) evasion, pytest monkeypatching, and banned builtins/modules before execution.",
+      "Replaces binary pass/fail with a 4-axis weighted rubric (Functional 40%, Edge-Case & O(N) Scale 30%, AST Integrity 20%, Hygiene 10%) plus unbiased Chen et al. pass@1 / pass@5 estimators.",
+    ],
+    benchmarks: [
+      {
+        metric: "Sandbox Dispatch Latency",
+        result: "< 150 ms",
+        context: "Pre-warmed Docker container pool vs ~2,000ms cold start",
+      },
+      {
+        metric: "Task Suite Coverage",
+        result: "30 Challenges",
+        context: "20 Python 3.11 + 10 C++20 tasks with hidden boundary tests",
+      },
+      {
+        metric: "Test Suite Verification",
+        result: "345 Passed",
+        context: "Automated pytest + Ruff CI verification",
+      },
+    ],
+  },
+  {
+    id: "agentbox",
+    title: "AgentBox",
+    subtitle: "Zero-Trust MCP-Native Tool-Calling Agent Sandbox",
+    category: "AI / ML",
+    flagship: true,
+    metricHighlight: "<80ms Alpine micro-sandbox • 16KB context guard & cgroup v2",
+    summary:
+      "Dual-runtime MCP sandbox pairing a Zod-validated TypeScript control plane with a pre-warmed Python AsyncIO Alpine Linux pool for safe autonomous file, shell, and HTTP tool execution.",
+    techStack: [
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "MCP",
+      "Docker",
+      "Alpine Linux",
+      "Zod",
+    ],
+    githubUrl: "https://github.com/iSHAANphaye/AgentBox",
+    image: "/projects/options/agentbox-workflow.jpg",
+    highlights: [
+      "Pre-warmed Alpine 3.19 micro-container pool (K=3) over UDS/loopback IPC delivers <80ms execution readiness (15x–30x faster than cold docker run).",
+      "Hardened zero-trust kernel profile enforcing cgroup v2 limits (128MB RAM, 64 PIDs, 0.5 vCPU), --cap-drop=ALL, read-only rootfs, and path/command sanitizer.",
+      "16KB head/tail context truncator protects LLM context windows from mega-byte log dumps while logging full step-by-step DAG trajectories across 15 benchmark scenarios.",
+    ],
+    benchmarks: [
+      {
+        metric: "Container Dispatch",
+        result: "< 80 ms",
+        context: "Warm Alpine pool (K=3) over zero-network local IPC",
+      },
+      {
+        metric: "Resource Isolation",
+        result: "128MB / 64 PIDs",
+        context: "cgroup v2 ceiling + read-only rootfs + non-root UID 1000",
+      },
+      {
+        metric: "Context Guard Ceiling",
+        result: "16 KB Truncator",
+        context: "Head/tail preservation preventing LLM token overflow",
+      },
+    ],
+  },
+  {
+    id: "raftlite",
+    title: "RaftLite",
+    subtitle: "Distributed Consensus Engine & Replicated KV Store in Go",
+    category: "Systems",
+    flagship: true,
+    metricHighlight: "Crash-fault-tolerant Raft • CRC32 Binary WAL + netem chaos",
+    summary:
+      "Complete Go 1.22 Raft consensus implementation over gRPC & Protobuf with CRC32-IEEE binary WAL durability, fast term-based conflict backtracking, and in-process network chaos injection.",
+    techStack: [
+      "Go",
+      "gRPC",
+      "Protocol Buffers",
+      "Raft Consensus",
+      "Binary WAL",
+      "Docker",
+    ],
+    githubUrl: "https://github.com/iSHAANphaye/RaftLite",
+    image: "/projects/options/raftlite-consensus.jpg",
+    highlights: [
+      "Implemented Leader/Follower/Candidate state machine adhering strictly to Ongaro §5.4.1 election restriction and §5.4.2 commit rules with 150–300ms election timers and 50ms heartbeats.",
+      "Engineered term-based accelerated log backtracking (conflictTerm / conflictFirstIndex) and an append-only CRC32-IEEE binary WAL with synchronous fsync() and torn-write crash truncation.",
+      "Built linearizable client session deduplication (Put, Get, CAS, Delete) and an in-process gRPC chaos interceptor (netem) simulating partitions, packet drops, and jitter.",
+    ],
+    benchmarks: [
+      {
+        metric: "Consensus Safety",
+        result: "100% Race-Clean",
+        context: "Verified under Go -race detector with netem chaos partitions",
+      },
+      {
+        metric: "WAL Integrity",
+        result: "CRC32 + fsync()",
+        context: "25-byte framed binary log with torn-write auto-recovery",
+      },
+      {
+        metric: "Execution Semantics",
+        result: "Linearizable",
+        context: "ReadIndex + clientId/sequenceNum exactly-once deduplication",
+      },
+    ],
+  },
+  {
+    id: "streampulse",
+    title: "StreamPulse",
+    subtitle: "High-Throughput Kafka KRaft to PostgreSQL 16 Ingestion Pipeline",
+    category: "Systems",
+    flagship: true,
+    metricHighlight: "10k–25k events/sec • <20ms P99 batch sink + zero-drop commits",
+    summary:
+      "Pure Go event ingestion service consuming Apache Kafka (KRaft) streams through sub-microsecond LRU deduplication and dual-trigger micro-batching into time-partitioned PostgreSQL 16.",
+    techStack: [
+      "Go",
+      "Apache Kafka (KRaft)",
+      "PostgreSQL 16",
+      "Prometheus",
+      "pgx/v5",
+      "Docker",
+    ],
+    githubUrl: "https://github.com/iSHAANphaye/StreamPulse",
+    image: "/projects/options/streampulse-pipeline.jpg",
+    highlights: [
+      "Dual-trigger micro-batcher flushes at >=500 records or >=50ms intervals via pgx/v5 into monthly partitioned PostgreSQL tables, scaling from ~600 to 10k–25k events/sec at <20ms P99.",
+      "Sub-microsecond thread-safe LRU ring-buffer deduplicates event_ids in memory, paired with zero-allocation JSON validation, 64KB payload guard, and events.dlq poison-pill routing.",
+      "Manual at-least-once Kafka offset commits happen strictly after PostgreSQL transaction persistence, with graceful SIGTERM buffer drainage and Prometheus /metrics telemetry.",
+    ],
+    benchmarks: [
+      {
+        metric: "Ingestion Throughput",
+        result: "10k–25k eps",
+        context: "Dual-trigger batching vs ~600 eps single-row inserts",
+      },
+      {
+        metric: "DB Write Latency (P99)",
+        result: "< 20 ms",
+        context: "pgx/v5 batch protocol into partitioned PostgreSQL 16",
+      },
+      {
+        metric: "Dedup Lookup Overhead",
+        result: "< 1 µs",
+        context: "In-memory thread-safe LRU ring buffer + DLQ isolation",
+      },
+    ],
+  },
   {
     id: "clipsense-ai",
     title: "ClipSense AI",
@@ -283,7 +454,7 @@ export const PROJECTS: Project[] = [
 export const SKILLS: SkillGroup[] = [
   {
     category: "Languages",
-    items: ["C++", "C", "Python", "TypeScript", "JavaScript", "SQL", "Bash / Shell"],
+    items: ["C++", "C", "Go", "Python", "TypeScript", "JavaScript", "SQL", "Bash / Shell"],
   },
   {
     category: "AI, LLMs & Deep Learning",
@@ -293,6 +464,7 @@ export const SKILLS: SkillGroup[] = [
       "HuggingFace",
       "LangChain",
       "LangGraph",
+      "MCP (Model Context Protocol)",
       "RAG",
       "LoRA / QLoRA",
       "FastEmbed",
@@ -306,6 +478,7 @@ export const SKILLS: SkillGroup[] = [
     category: "Backend & Frontend",
     items: [
       "FastAPI",
+      "gRPC & Protobuf",
       "Flask",
       "Node.js",
       "Express.js",
@@ -320,6 +493,7 @@ export const SKILLS: SkillGroup[] = [
       "Qdrant",
       "Chroma",
       "PostgreSQL",
+      "Apache Kafka",
       "MongoDB",
       "Redis",
       "MySQL",

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5fddfd1e-856e-4ab2-ad72-748986dd10b4",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Antigravity Dev\\Portfolio Website\\.archify\\architecture-clipsense-20261201-182800\\candidate.json",
+  "output": "C:\\Antigravity Dev\\Portfolio Website\\public\\projects\\options\\clipsense-archify.html",
+  "specification": {
+    "sha256": "e625e960a2d492c59334196523b9169e842f447ac8e1de0fd1f202dc3e04ab94",
+    "bytes": 2917
+  },
+  "artifact": {
+    "sha256": "edb384b8ff1aa5128229ed28d947467d86a297b1c07b657914bc1591e6478c2a",
+    "bytes": 759529
+  }
+}

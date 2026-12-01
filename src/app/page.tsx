@@ -8,6 +8,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { ChatbotWidget } from "@/components/ui/ChatbotWidget";
+import { ResumeViewerModal } from "@/components/ui/ResumeViewerModal";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <ChatbotWidget />
+      <ResumeViewerModal />
     </div>
   );
 }
